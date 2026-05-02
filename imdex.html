@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Australie — Un univers à part</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500&display=swap');
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+–sand: #e8d5a3;
+–rust: #c0522a;
+–ochre: #d4831a;
+–deep: #1a1208;
+–mid: #2d1f0a;
+–sky: #a8c4d4;
+–text: #f5ede0;
+–dim: #9b8c78;
+}
+
+body {
+background: var(–deep);
+color: var(–text);
+font-family: ‘Inter’, sans-serif;
+min-height: 100vh;
+}
+
+/* Grain texture overlay */
+body::after {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.04’/%3E%3C/svg%3E”);
+pointer-events: none;
+z-index: 999;
+opacity: 0.6;
+}
+
+/* HERO HEADER */
+header {
+position: relative;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+padding: 2rem;
+}
+
+/* Sunset gradient background */
+header::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background:
+radial-gradient(ellipse 80% 50% at 50% 80%, rgba(192,82,42,0.5) 0%, transparent 60%),
+radial-gradient(ellipse 60% 40% at 50% 100%, rgba(212,131,26,0.4) 0%, transparent 50%),
+linear-gradient(to bottom, #0d1a2a 0%, #1a1208 40%, #2d1a08 70%, #1a0d05 100%);
+z-index: 0;
+}
+
+/* Animated horizon glow */
+header::after {
+content: ‘’;
+position: absolute;
+bottom: 30%;
+left: 50%;
+transform: translateX(-50%);
+width: 70%;
+height: 2px;
+background: linear-gradient(90deg, transparent, var(–ochre), var(–rust), var(–ochre), transparent);
+box-shadow: 0 0 40px 10px rgba(212,131,26,0.3);
+z-index: 1;
+animation: horizonPulse 4s ease-in-out infinite;
+}
+
+@keyframes horizonPulse {
+0%, 100% { opacity: 0.6; }
+50% { opacity: 1; }
+}
+
+/* Stars */
+.stars {
+position: absolute;
+inset: 0;
+z-index: 0;
+overflow: hidden;
+}
+.star {
+position: absolute;
+background: #fff;
+border-radius: 50%;
+animation: twinkle var(–d, 3s) ease-in-out infinite var(–delay, 0s);
+}
+@keyframes twinkle {
+0%, 100% { opacity: 0.2; transform: scale(1); }
+50% { opacity: 1; transform: scale(1.3); }
+}
+
+.header-content {
+position: relative;
+z-index: 2;
+text-align: center;
+max-width: 800px;
+}
+
+.eyebrow {
+display: inline-block;
+font-size: 0.75rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–ochre);
+margin-bottom: 1.5rem;
+font-weight: 500;
+border-bottom: 1px solid rgba(212,131,26,0.4);
+padding-bottom: 0.5rem;
+}
+
+h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2.8rem, 8vw, 6rem);
+font-weight: 900;
+line-height: 1.0;
+letter-spacing: -0.02em;
+color: var(–sand);
+text-shadow: 0 4px 40px rgba(192,82,42,0.5);
+margin-bottom: 0.3em;
+}
+
+h1 em {
+font-style: italic;
+color: var(–rust);
+display: block;
+font-size: 0.75em;
+text-shadow: 0 2px 20px rgba(192,82,42,0.8);
+}
+
+.subtitle {
+font-size: 1.05rem;
+color: var(–dim);
+font-weight: 300;
+letter-spacing: 0.05em;
+margin-top: 1.5rem;
+}
+
+.scroll-hint {
+position: absolute;
+bottom: 2.5rem;
+left: 50%;
+transform: translateX(-50%);
+z-index: 2;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 0.5rem;
+color: var(–dim);
+font-size: 0.75rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+animation: bounce 2s ease-in-out infinite;
+}
+.scroll-hint::after {
+content: ‘’;
+width: 1px;
+height: 40px;
+background: linear-gradient(to bottom, var(–ochre), transparent);
+}
+@keyframes bounce {
+0%, 100% { transform: translateX(-50%) translateY(0); }
+50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* VIDEO SECTION */
+.video-section {
+max-width: 1100px;
+margin: 0 auto;
+padding: 5rem 2rem 3rem;
+}
+
+.video-label {
+display: flex;
+align-items: center;
+gap: 0.8rem;
+margin-bottom: 1.5rem;
+}
+.video-label span {
+font-size: 0.72rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–ochre);
+font-weight: 500;
+}
+.video-label::before,
+.video-label::after {
+content: ‘’;
+height: 1px;
+flex: 1;
+background: linear-gradient(to right, transparent, rgba(212,131,26,0.4));
+}
+.video-label::before { background: linear-gradient(to left, transparent, rgba(212,131,26,0.4)); }
+
+/* Upload zone */
+.upload-zone {
+border: 1px solid rgba(212,131,26,0.25);
+border-radius: 4px;
+background: var(–mid);
+padding: 4rem 2rem;
+text-align: center;
+cursor: pointer;
+transition: all 0.3s;
+position: relative;
+overflow: hidden;
+display: block;
+}
+.upload-zone.has-video { padding: 0; cursor: default; }
+
+.upload-zone::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse at center, rgba(192,82,42,0.08) 0%, transparent 70%);
+opacity: 0;
+transition: opacity 0.3s;
+}
+.upload-zone:hover:not(.has-video)::before { opacity: 1; }
+.upload-zone:hover:not(.has-video) { border-color: rgba(212,131,26,0.6); }
+
+.upload-zone.drag-over {
+border-color: var(–ochre);
+box-shadow: 0 0 30px rgba(212,131,26,0.2);
+}
+
+.upload-icon-wrap {
+width: 64px;
+height: 64px;
+margin: 0 auto 1.5rem;
+border: 1px solid rgba(212,131,26,0.3);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.8rem;
+color: var(–ochre);
+}
+
+.upload-zone h2 {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.4rem;
+color: var(–sand);
+margin-bottom: 0.5rem;
+}
+.upload-zone p {
+color: var(–dim);
+font-size: 0.9rem;
+font-weight: 300;
+margin-bottom: 1.5rem;
+}
+
+.btn-upload {
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+padding: 0.7rem 1.8rem;
+background: transparent;
+border: 1px solid var(–ochre);
+color: var(–ochre);
+border-radius: 2px;
+font-family: ‘Inter’, sans-serif;
+font-size: 0.85rem;
+font-weight: 500;
+letter-spacing: 0.05em;
+cursor: pointer;
+transition: all 0.2s;
+text-transform: uppercase;
+}
+.btn-upload:hover { background: var(–ochre); color: var(–deep); }
+
+/* Rules */
+.rules {
+display: flex;
+justify-content: center;
+gap: 2rem;
+margin-top: 1.5rem;
+flex-wrap: wrap;
+}
+.rule {
+display: flex;
+align-items: center;
+gap: 0.4rem;
+font-size: 0.78rem;
+color: var(–dim);
+}
+.rule-dot { width: 5px; height: 5px; border-radius: 50%; background: var(–ochre); flex-shrink: 0; }
+
+/* Error */
+.error-box {
+display: none;
+margin-top: 1rem;
+padding: 0.9rem 1.2rem;
+border: 1px solid rgba(239,68,68,0.3);
+background: rgba(239,68,68,0.06);
+border-radius: 4px;
+color: #fca5a5;
+font-size: 0.88rem;
+}
+.error-box.show { display: block; }
+
+/* Progress */
+.progress-wrap {
+display: none;
+margin-top: 1rem;
+}
+.progress-wrap.show { display: block; }
+.prog-bar {
+height: 2px;
+background: rgba(212,131,26,0.2);
+border-radius: 2px;
+overflow: hidden;
+}
+.prog-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–rust), var(–ochre));
+width: 0%;
+transition: width 0.3s;
+}
+.prog-label {
+margin-top: 0.5rem;
+font-size: 0.78rem;
+color: var(–dim);
+}
+
+/* Video player */
+.video-player {
+display: none;
+width: 100%;
+aspect-ratio: 16/9;
+background: #000;
+}
+.video-player.show { display: block; }
+.video-player video {
+width: 100%;
+height: 100%;
+object-fit: contain;
+}
+
+/* Video meta bar */
+.video-meta {
+display: none;
+padding: 1rem 1.5rem;
+background: rgba(45,31,10,0.8);
+border-top: 1px solid rgba(212,131,26,0.15);
+flex-wrap: wrap;
+gap: 0.5rem;
+align-items: center;
+justify-content: space-between;
+}
+.video-meta.show { display: flex; }
+.meta-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 1rem;
+color: var(–sand);
+}
+.meta-info {
+display: flex;
+gap: 1rem;
+font-size: 0.78rem;
+color: var(–dim);
+}
+.meta-tag {
+padding: 0.2rem 0.6rem;
+border: 1px solid rgba(212,131,26,0.3);
+border-radius: 2px;
+color: var(–ochre);
+font-size: 0.7rem;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+}
+
+/* Change / Reset btn */
+.change-btn {
+display: none;
+margin-top: 1rem;
+background: transparent;
+border: 1px solid rgba(212,131,26,0.3);
+color: var(–dim);
+padding: 0.5rem 1rem;
+font-family: ‘Inter’, sans-serif;
+font-size: 0.8rem;
+border-radius: 2px;
+cursor: pointer;
+transition: all 0.2s;
+}
+.change-btn:hover { border-color: var(–rust); color: var(–rust); }
+.change-btn.show { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+/* INFO CARDS */
+.info-grid {
+max-width: 1100px;
+margin: 4rem auto;
+padding: 0 2rem;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 1px;
+background: rgba(212,131,26,0.1);
+border: 1px solid rgba(212,131,26,0.1);
+}
+.info-card {
+background: var(–mid);
+padding: 2rem 1.5rem;
+}
+.info-card .num {
+font-family: ‘Playfair Display’, serif;
+font-size: 2.8rem;
+font-weight: 700;
+color: var(–rust);
+line-height: 1;
+margin-bottom: 0.3rem;
+}
+.info-card .lbl {
+font-size: 0.78rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(–dim);
+}
+
+/* FOOTER */
+footer {
+text-align: center;
+padding: 3rem 2rem;
+border-top: 1px solid rgba(212,131,26,0.1);
+color: var(–dim);
+font-size: 0.8rem;
+letter-spacing: 0.05em;
+}
+footer strong { color: var(–ochre); }
+
+#fileInput { display: none; }
+
+/* Toast */
+.toast {
+position: fixed;
+bottom: 2rem;
+right: 2rem;
+background: var(–mid);
+border: 1px solid rgba(212,131,26,0.4);
+border-radius: 4px;
+padding: 1rem 1.5rem;
+z-index: 1000;
+font-size: 0.9rem;
+transform: translateY(80px);
+opacity: 0;
+transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+max-width: 320px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast strong { display: block; color: var(–ochre); margin-bottom: 0.2rem; }
+.toast span { color: var(–dim); font-size: 0.82rem; }
+</style>
+
+</head>
+<body>
+
+<!-- Stars -->
+
+<div class="stars" id="stars"></div>
+
+<!-- HERO -->
+
+<header>
+<div class="header-content">
+<div class="eyebrow">Documentaire · Monde sauvage</div>
+<h1>
+L'Australie
+<em>Un univers à part</em>
+</h1>
+<p class="subtitle">Un voyage au cœur du continent rouge</p>
+</div>
+<div class="scroll-hint">Voir la vidéo</div>
+</header>
+
+<!-- VIDEO -->
+
+<section class="video-section">
+<div class="video-label"><span>Vidéo principale</span></div>
+
+<div class="upload-zone" id="uploadZone">
+<div class="upload-icon-wrap">▶</div>
+<h2>Ajouter votre vidéo</h2>
+<p>Glissez-déposez ou cliquez pour choisir votre fichier</p>
+<button class="btn-upload" onclick="document.getElementById('fileInput').click()">
+↑ &nbsp; Choisir le fichier
+</button>
+<div class="rules">
+<div class="rule"><span class="rule-dot"></span>Mode paysage uniquement</div>
+<div class="rule"><span class="rule-dot"></span>Durée minimale : 5 minutes</div>
+<div class="rule"><span class="rule-dot"></span>MP4 · MOV · WebM</div>
+</div>
+</div>
+
+<div class="error-box" id="errorBox"></div>
+
+<div class="progress-wrap" id="progressWrap">
+<div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+<div class="prog-label" id="progLabel">Analyse de la vidéo…</div>
+</div>
+
+<!-- The actual video player (hidden until upload) -->
+
+<div class="upload-zone has-video" id="playerZone" style="display:none;">
+<div class="video-player show" id="videoPlayer">
+<video id="mainVideo" controls></video>
+</div>
+<div class="video-meta show">
+<div>
+<div class="meta-title">L'Australie — Un univers à part</div>
+<div class="meta-info">
+<span id="metaDuration">—</span>
+<span id="metaFormat">—</span>
+</div>
+</div>
+<div class="meta-tag">🌄 Paysage</div>
+</div>
+</div>
+
+<button class="change-btn" id="changeBtn" onclick="resetVideo()">↺   Changer la vidéo</button>
+
+</section>
+
+<!-- INFO CARDS -->
+
+<div class="info-grid">
+<div class="info-card">
+<div class="num">7.7M</div>
+<div class="lbl">km² de territoire</div>
+</div>
+<div class="info-card">
+<div class="num">700+</div>
+<div class="lbl">espèces uniques</div>
+</div>
+<div class="info-card">
+<div class="num">65k</div>
+<div class="lbl">ans de culture aborigène</div>
+</div>
+<div class="info-card">
+<div class="num">∞</div>
+<div class="lbl">paysages à découvrir</div>
+</div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+<strong>L'Australie — Un univers à part</strong><br>
+Documentaire · Tous droits réservés
+</footer>
+
+<div class="toast" id="toast">
+<strong id="toastTitle"></strong>
+<span id="toastMsg"></span>
+</div>
+
+<input type="file" id="fileInput" accept="video/*">
+
+<script>
+// Stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 80; i++) {
+const s = document.createElement('div');
+s.className = 'star';
+const size = Math.random() * 2 + 0.5;
+s.style.cssText = `
+width:${size}px; height:${size}px;
+top:${Math.random()*60}%;
+left:${Math.random()*100}%;
+--d:${2+Math.random()*4}s;
+--delay:-${Math.random()*5}s;
+`;
+starsEl.appendChild(s);
+}
+
+let objectURL = null;
+
+// Drag & Drop
+const zone = document.getElementById('uploadZone');
+zone.addEventListener('click', e => {
+if (!e.target.closest('button')) document.getElementById('fileInput').click();
+});
+zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+zone.addEventListener('drop', e => {
+e.preventDefault();
+zone.classList.remove('drag-over');
+if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+});
+document.getElementById('fileInput').addEventListener('change', e => {
+if (e.target.files[0]) handleFile(e.target.files[0]);
+});
+
+function handleFile(file) {
+hideError();
+if (!file.type.startsWith('video/')) {
+showError("Ce fichier n'est pas une vidéo. Formats acceptés : MP4, MOV, WebM.");
+return;
+}
+
+if (objectURL) URL.revokeObjectURL(objectURL);
+objectURL = URL.createObjectURL(file);
+
+// Progress animation
+showProgress();
+let p = 0;
+const iv = setInterval(() => {
+p = Math.min(p + Math.random() * 18, 88);
+setProgress(p, 'Analyse en cours…');
+}, 100);
+
+const tmp = document.createElement('video');
+tmp.src = objectURL;
+tmp.preload = 'metadata';
+tmp.onloadedmetadata = () => {
+clearInterval(iv);
+setProgress(100, 'Vérification terminée');
+
+const w = tmp.videoWidth, h = tmp.videoHeight, dur = tmp.duration;
+
+setTimeout(() => {
+hideProgress();
+
+if (h > w) {
+showError("La vidéo est en mode portrait. Veuillez utiliser une vidéo horizontale (mode paysage).");
+return;
+}
+if (dur < 300) {
+const manque = Math.ceil((300 - dur) / 60);
+showError(`Vidéo trop courte (${fmt(dur)}). Durée minimale : 5 minutes. Il manque ${manque} minute${manque>1?'s':''}.`);
+return;
+}
+
+// SUCCESS
+document.getElementById('mainVideo').src = objectURL;
+document.getElementById('metaDuration').textContent = fmt(dur);
+document.getElementById('metaFormat').textContent = `${w}×${h} · ${file.name.split('.').pop().toUpperCase()}`;
+document.getElementById('uploadZone').style.display = 'none';
+document.getElementById('playerZone').style.display = 'block';
+document.getElementById('changeBtn').classList.add('show');
+toast('✓ Vidéo chargée', fmt(dur) + ' · Paysage');
+}, 300);
+};
+tmp.onerror = () => {
+clearInterval(iv);
+hideProgress();
+showError("Impossible de lire ce fichier. Vérifiez le format.");
+};
+}
+
+function resetVideo() {
+document.getElementById('mainVideo').pause();
+document.getElementById('mainVideo').src = '';
+document.getElementById('uploadZone').style.display = '';
+document.getElementById('playerZone').style.display = 'none';
+document.getElementById('changeBtn').classList.remove('show');
+document.getElementById('fileInput').value = '';
+if (objectURL) { URL.revokeObjectURL(objectURL); objectURL = null; }
+}
+
+function showProgress() { document.getElementById('progressWrap').classList.add('show'); }
+function hideProgress() { document.getElementById('progressWrap').classList.remove('show'); }
+function setProgress(p, label) {
+document.getElementById('progFill').style.width = p + '%';
+document.getElementById('progLabel').textContent = label;
+}
+function showError(msg) {
+const b = document.getElementById('errorBox');
+b.textContent = msg;
+b.classList.add('show');
+}
+function hideError() { document.getElementById('errorBox').classList.remove('show'); }
+
+function fmt(sec) {
+const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = Math.floor(sec%60);
+if (h > 0) return `${h}h ${String(m).padStart(2,'0')}m`;
+return `${m} min ${String(s).padStart(2,'0')} s`;
+}
+
+function toast(title, msg) {
+const t = document.getElementById('toast');
+document.getElementById('toastTitle').textContent = title;
+document.getElementById('toastMsg').textContent = msg;
+t.classList.add('show');
+setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+
+</body>
+</html>
